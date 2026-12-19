@@ -183,7 +183,7 @@ async function vincular(args) {
   const origem = path.resolve(__dirname, '..');
   if (path.resolve(origem) !== path.resolve(destino)) {
     fs.rmSync(destino, { recursive: true, force: true });
-    fs.cpSync(origem, destino, { recursive: true, filter: (s) => !/node_modules/.test(s) });
+    fs.cpSync(origem, destino, { recursive: true, filter: (s) => !/(^|[\\/])node_modules([\\/]|$)/.test(path.relative(origem, s)) });
   }
   const alvo = path.join(destino, 'bin', 'masterdeployer.js');
   fs.mkdirSync(DIR, { recursive: true });
