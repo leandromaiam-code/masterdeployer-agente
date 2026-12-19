@@ -1,0 +1,28 @@
+{
+  "name": "masterdeployer",
+  "version": "0.1.1",
+  "description": "MasterDeployer by Veriddan — liga o Claude Code ou o Codex deste computador ao MasterDeployer do NetSuite.",
+  "bin": {
+    "masterdeployer": "bin/masterdeployer.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE IN README.md",
+  "author": "4Profit AI LLC (Veriddan)",
+  "keywords": [
+    "netsuite",
+    "masterdeployer",
+    "claude-code",
+    "codex"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leandromaiam-code/masterdeployer-agente"
+  }
+}
