@@ -59,6 +59,7 @@ v();</script></html>`;
       res.writeHead(204, Object.assign(cab, { 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', 'access-control-allow-private-network': 'true', 'access-control-max-age': '600' }));
       return res.end();
     }
+    const guardar = (r) => { try { fs.writeFileSync(path.join(os.homedir(), '.masterdeployer', 'ultimo-resultado.json'), JSON.stringify(r)); } catch (x) { /* só cópia */ } };
     const json = (c, obj) => { res.writeHead(c, cab); res.end(JSON.stringify(obj)); };
     if (o && !ORIGEM.test(o)) return json(403, { erro: 'Origem não permitida.' });
     if (req.method === 'GET' && req.url === '/status') return json(200, { ok: true, agente: 'masterdeployer', ferramenta: cfg.ferramenta, rotulo: cfg.rotulo, ocupado });
@@ -77,7 +78,7 @@ v();</script></html>`;
         res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); res.end(pagina(id, o));
         if (ocupado) { tarefas[id] = { status: 'erro', etapa: pedido.etapa, erro: 'Já existe uma avaliação em andamento neste computador.' }; return; }
         ocupado = true; log('avaliar ' + pedido.etapa + ' · ' + (pedido.itens || []).length + ' itens · janela · ' + o);
-        avaliar(cfg, pedido).then((r) => { tarefas[id] = { status: 'ok', etapa: pedido.etapa, resultado: r }; log('ok ' + pedido.etapa + ' ' + Math.round(r.ms / 1000) + 's'); })
+        avaliar(cfg, pedido).then((r) => { guardar(r); tarefas[id] = { status: 'ok', etapa: pedido.etapa, resultado: r }; log('ok ' + pedido.etapa + ' ' + Math.round(r.ms / 1000) + 's'); })
           .catch((e) => { tarefas[id] = { status: 'erro', etapa: pedido.etapa, erro: String(e.message || e) }; log('erro ' + e.message); })
           .finally(() => { ocupado = false; });
       });
@@ -92,7 +93,7 @@ v();</script></html>`;
         let pedido;
         try { pedido = JSON.parse(corpo); } catch (e) { return json(400, { erro: 'Pedido inválido.' }); }
         ocupado = true; log('avaliar ' + (pedido.etapa || '?') + ' · ' + (pedido.itens || []).length + ' itens · origem ' + o);
-        try { const r = await avaliar(cfg, pedido); log('ok ' + pedido.etapa + ' ' + Math.round(r.ms / 1000) + 's'); json(200, r); }
+        try { const r = await avaliar(cfg, pedido); guardar(r); log('ok ' + pedido.etapa + ' ' + Math.round(r.ms / 1000) + 's'); json(200, r); }
         catch (e) { log('erro ' + e.message); json(500, { erro: String(e.message || e) }); }
         finally { ocupado = false; }
       });
