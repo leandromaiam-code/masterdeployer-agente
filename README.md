@@ -3,7 +3,7 @@
 Liga o Claude Code ou o Codex deste computador ao MasterDeployer (SuiteApp do NetSuite).
 
 ```
-npx github:leandromaiam-code/masterdeployer-agente vincular
+npx masterdeployer vincular
 ```
 
 - Usa a assinatura de quem está logado no Claude Code ou no Codex. Nenhuma chave de API.
