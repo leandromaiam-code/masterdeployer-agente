@@ -63,6 +63,14 @@ v();</script></html>`;
     const json = (c, obj) => { res.writeHead(c, cab); res.end(JSON.stringify(obj)); };
     if (o && !ORIGEM.test(o)) return json(403, { erro: 'Origem não permitida.' });
     if (req.method === 'GET' && req.url === '/status') return json(200, { ok: true, agente: 'masterdeployer', ferramenta: cfg.ferramenta, rotulo: cfg.rotulo, ocupado });
+    // último resultado pronto: o painel grava mesmo que a aba tenha fechado antes do fim
+    if (req.method === 'GET' && req.url === '/ultimo') {
+      if (!ORIGEM.test(o)) return json(403, { erro: 'Só o painel do MasterDeployer lê o resultado.' });
+      try {
+        const f = path.join(DIR, 'ultimo-resultado.json'), r = JSON.parse(fs.readFileSync(f, 'utf8'));
+        return json(200, { etapa: String(Object.keys(r.itens || {})[0] || '').split('.')[0], em: fs.statSync(f).mtime.toISOString(), resultado: r });
+      } catch (e) { return json(404, { erro: 'Sem resultado guardado.' }); }
+    }
     if (req.method === 'POST' && req.url === '/parar' && !o) { json(200, { ok: true }); return setTimeout(() => process.exit(0), 100); }
     const t = req.method === 'GET' && /^\/tarefa\/([a-z0-9]+)$/.exec(req.url);
     if (t) return json(tarefas[t[1]] ? 200 : 404, tarefas[t[1]] || { status: 'erro', erro: 'Avaliação não encontrada neste agente.' });
