@@ -1,6 +1,6 @@
 {
   "name": "masterdeployer",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "MasterDeployer by Veriddan — liga o Claude Code ou o Codex deste computador ao MasterDeployer do NetSuite.",
   "bin": {
     "masterdeployer": "bin/masterdeployer.js"
